@@ -156,6 +156,36 @@ Open **[http://localhost:3000](http://localhost:3000)**
 
 ---
 
+## 🐳 Running with Docker (Quick Start)
+
+The project includes a multi-container Docker setup that sets up a local PostgreSQL database, runs the FastAPI backend, and serves the Next.js frontend, all configured to talk to each other out-of-the-box.
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### 1. Setup Root Environment Variables
+Create a `.env` file in the **root** of the project (same directory as `docker-compose.yml`):
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+### 2. Start the Stack
+Run the following command in the project root:
+```bash
+docker compose up --build
+```
+
+This will:
+1. Spin up a **PostgreSQL 16** database container (`postgres`).
+2. Build the **FastAPI** backend, automatically configure it to connect to the database container, and expose it on port `8000`.
+3. Build the **Next.js** frontend, bake in the API URL, and expose it on port `3000`.
+
+Open **[http://localhost:3000](http://localhost:3000)** to view the app.
+Interactive backend docs will be available at **[http://localhost:8000/docs](http://localhost:8000/docs)**.
+
+---
+
 ## 🔌 API Reference
 
 | Method | Endpoint | Auth | Description |
